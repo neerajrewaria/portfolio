@@ -1,0 +1,143 @@
+.journey-section {
+    padding-inline: clamp(var(--spacing-20), 4vw, var(--spacing-64));
+    scroll-margin-top: 5rem;
+}
+
+.journey-timeline {
+    position: relative;
+    width: min(100%, 72rem);
+    margin: var(--spacing-48) auto 0;
+    display: grid;
+    gap: var(--spacing-32);
+}
+
+.journey-timeline::before {
+    content: "";
+    position: absolute;
+    top: 1.25rem;
+    bottom: 1.25rem;
+    left: 50%;
+    width: 1px;
+    background: linear-gradient(180deg, var(--color-teal), var(--color-accent), transparent);
+    transform: translateX(-50%);
+}
+
+.journey-event {
+    position: relative;
+    width: calc(50% - 2rem);
+    min-width: 0;
+}
+
+.journey-event-left {
+    justify-self: start;
+}
+
+.journey-event-right {
+    justify-self: end;
+}
+
+.journey-event-card {
+    position: relative;
+    padding: var(--spacing-24);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-card);
+    transition: border-color var(--transition-fast) var(--ease-out),
+        box-shadow var(--transition-fast) var(--ease-out);
+}
+
+.journey-event-card:hover {
+    border-color: var(--color-primary-hover);
+    box-shadow: var(--shadow-card-hover);
+}
+
+.journey-event-marker {
+    position: absolute;
+    top: 1.25rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    background: var(--color-accent);
+    border: 3px solid var(--bg-primary);
+    border-radius: var(--border-radius-full);
+    box-shadow: 0 0 0 1px var(--color-accent);
+    will-change: transform, opacity;
+}
+
+.journey-event-left .journey-event-marker {
+    right: -2.4rem;
+}
+
+.journey-event-right .journey-event-marker {
+    left: -2.4rem;
+}
+
+.journey-event-year {
+    margin-bottom: var(--spacing-12);
+}
+
+.journey-event-year .badge {
+    color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+
+.journey-event-title {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: var(--font-size-h5);
+}
+
+.journey-event-description {
+    margin-top: var(--spacing-12);
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+}
+
+.journey-line {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    .journey-section {
+        padding-inline: var(--spacing-16);
+    }
+
+    .journey-timeline {
+        gap: var(--spacing-20);
+        margin-top: var(--spacing-32);
+        padding-left: var(--spacing-24);
+    }
+
+    .journey-timeline::before {
+        left: 0.375rem;
+        transform: none;
+    }
+
+    .journey-event,
+    .journey-event-left,
+    .journey-event-right {
+        width: 100%;
+        justify-self: stretch;
+    }
+
+    .journey-event-card {
+        padding: var(--spacing-20) var(--spacing-16);
+    }
+
+    .journey-event-left .journey-event-marker,
+    .journey-event-right .journey-event-marker {
+        left: -2rem;
+        right: auto;
+        width: 0.7rem;
+        height: 0.7rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .journey-event-card:hover {
+        border-color: var(--card-border);
+        box-shadow: var(--shadow-card);
+    }
+}

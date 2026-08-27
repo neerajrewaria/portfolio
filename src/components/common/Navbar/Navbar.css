@@ -1,0 +1,342 @@
+.navbar {
+    --navbar-height: 4.5rem;
+    position: fixed;
+    top: 0;
+    z-index: var(--z-index-sticky);
+    width: 100%;
+    background: color-mix(in srgb, var(--bg-primary) 86%, transparent);
+    border-bottom: 1px solid var(--card-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 1px 0 0 color-mix(in srgb, var(--color-teal) 12%, transparent);
+    transition: transform var(--transition-normal) var(--ease-out),
+        background-color var(--transition-normal) var(--ease-out);
+}
+
+.main-layout-content {
+    padding-top: 4.5rem;
+}
+
+.navbar-hidden {
+    transform: translateY(-100%);
+}
+
+.navbar-visible {
+    transform: translateY(0);
+}
+
+.navbar-container {
+    width: auto;
+    max-width: var(--container-2xl);
+    min-height: 4.5rem;
+    margin-inline: clamp(var(--spacing-20), 4vw, var(--spacing-64));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-24);
+}
+
+/* ===== BRAND ===== */
+
+.navbar-logo {
+    display: inline-flex;
+    align-items: baseline;
+    color: var(--color-teal);
+    font-family: var(--font-family-heading);
+    font-size: clamp(1.2rem, 1rem + 0.35vw, 1.4rem);
+    font-weight: var(--font-weight-extrabold);
+    letter-spacing: -0.035em;
+    text-shadow: 0 1px 14px color-mix(in srgb, var(--color-teal) 18%, transparent);
+}
+
+.navbar-logo-accent {
+    color: var(--color-amber);
+    margin-left: 1px;
+}
+
+.navbar-logo:hover {
+    color: var(--color-teal);
+}
+
+.navbar-logo:focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 4px;
+    border-radius: var(--border-radius-sm);
+}
+
+/* ===== DESKTOP LINKS ===== */
+
+.navbar-links,
+.navbar-actions,
+.navbar-mobile-links {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-links {
+    gap: var(--spacing-32);
+    margin: 0;
+}
+
+.navbar-links li {
+    margin: 0;
+}
+
+.navbar-link,
+.navbar-mobile-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-8);
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-tight);
+    padding-block: var(--spacing-4);
+}
+
+.navbar-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 2px;
+    border-radius: var(--border-radius-full);
+    background: linear-gradient(90deg, var(--color-teal), var(--color-accent));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition-fast) var(--ease-out);
+}
+
+.navbar-link:hover,
+.navbar-mobile-link:hover {
+    color: var(--text-primary);
+}
+
+.navbar-link:hover::after {
+    transform: scaleX(1);
+}
+
+.navbar-link-active {
+    color: var(--text-primary);
+    font-weight: var(--font-weight-semibold);
+}
+
+.navbar-link-active::after {
+    transform: scaleX(1);
+}
+
+.navbar-link-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: var(--border-radius-full);
+    background: var(--color-amber);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--color-amber) 70%, transparent);
+    flex-shrink: 0;
+}
+
+.navbar-link:focus-visible,
+.navbar-mobile-link:focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 4px;
+    border-radius: var(--border-radius-sm);
+}
+
+/* ===== ACTIONS ===== */
+
+.navbar-actions {
+    gap: var(--spacing-16);
+}
+
+.navbar-actions .theme-toggle,
+.navbar-actions .navbar-resume-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: auto;
+    padding: var(--spacing-4);
+    color: var(--text-secondary);
+    background: transparent;
+    border: 0;
+    border-radius: var(--border-radius-sm) !important;
+    box-shadow: none;
+    font-family: inherit;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-tight);
+    line-height: var(--line-height-normal);
+    transition: color var(--transition-fast) var(--ease-out);
+}
+
+.navbar-actions .theme-toggle:hover,
+.navbar-actions .navbar-resume-button:hover {
+    color: var(--text-primary);
+    background: transparent;
+    box-shadow: none;
+}
+
+.navbar-actions .theme-toggle-icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+.navbar-actions .theme-toggle:focus-visible,
+.navbar-resume-button:focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 4px;
+}
+
+/* ===== MOBILE TOGGLE ===== */
+
+.navbar-mobile-toggle {
+    display: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+    background: var(--surface);
+    border: 1px solid var(--card-border);
+    border-radius: var(--border-radius-md);
+    transition: color var(--transition-fast) var(--ease-out),
+        border-color var(--transition-fast) var(--ease-out);
+}
+
+.navbar-mobile-toggle:hover {
+    color: var(--color-teal);
+    border-color: var(--color-teal);
+}
+
+.navbar-mobile-toggle:focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+}
+
+.navbar-menu-icon {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+/* ===== MOBILE DRAWER + BACKDROP ===== */
+/* Anchored with position:absolute (not fixed) to the sticky .navbar,
+   because .navbar receives an inline `transform` from Framer Motion
+   for its hide-on-scroll effect — a transformed ancestor creates a new
+   containing block for fixed-position children, which would break
+   full-height coverage. Absolute positioning against the already
+   `position: sticky` navbar avoids that entirely. */
+
+.navbar-backdrop {
+    display: none;
+}
+
+.navbar-mobile-menu {
+    display: none;
+}
+
+@media (max-width: 1023px) {
+    .navbar {
+        --navbar-height: 4rem;
+    }
+
+    .navbar-container {
+        min-height: 4rem;
+    }
+
+    .main-layout-content {
+        padding-top: 4rem;
+    }
+
+    .navbar-desktop-menu,
+    .navbar-resume-button {
+        display: none;
+    }
+
+    .navbar-mobile-toggle {
+        display: flex;
+    }
+
+    .navbar-backdrop {
+        display: block;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        height: 100vh;
+        background: color-mix(in srgb, var(--color-navy) 55%, transparent);
+    }
+
+    .navbar-mobile-menu {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: min(85vw, 22rem);
+        height: calc(100vh - 4rem);
+        max-height: calc(100vh - 4rem);
+        overflow-y: auto;
+        padding: var(--spacing-24) var(--spacing-20);
+        padding-right: max(var(--spacing-20), env(safe-area-inset-right));
+        padding-bottom: max(var(--spacing-24), env(safe-area-inset-bottom));
+        background: var(--surface);
+        border-left: 1px solid var(--card-border);
+        box-shadow: var(--shadow-xl);
+    }
+
+    .navbar-mobile-links {
+        align-items: stretch;
+        flex-direction: column;
+        gap: var(--spacing-4);
+        margin: 0 0 var(--spacing-24);
+    }
+
+    .navbar-mobile-links li {
+        margin: 0;
+    }
+
+    .navbar-mobile-link {
+        display: block;
+        padding: var(--spacing-12) var(--spacing-12);
+        border-radius: var(--border-radius-md);
+    }
+
+    .navbar-mobile-link-active {
+        background: color-mix(in srgb, var(--color-teal) 12%, transparent);
+        color: var(--text-primary);
+    }
+
+    .navbar-mobile-link::after {
+        display: none;
+    }
+
+    .navbar-mobile-resume {
+        width: 100%;
+        margin-top: auto;
+        border-radius: var(--border-radius-md) !important;
+    }
+}
+
+@media (min-width: 1280px) {
+    .navbar-links {
+        gap: var(--spacing-40);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navbar {
+        transition: none;
+    }
+
+    .navbar-link::after {
+        transition: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar-container {
+        margin-inline: var(--spacing-16);
+    }
+}
