@@ -1,7 +1,7 @@
 .footer {
     padding: var(--spacing-64) clamp(var(--spacing-20), 4vw, var(--spacing-64)) var(--spacing-24);
-    background: var(--bg-dark);
-    border-top: 1px solid var(--card-border-dark);
+    background: var(--bg-primary);
+    border-top: 1px solid var(--card-border);
 }
 
 .footer-container {
@@ -21,14 +21,14 @@
 
 .footer-logo {
     margin: 0;
-    color: var(--color-white);
+    color: var(--text-primary);
     font-size: var(--font-size-h4);
 }
 
 .footer-description {
     max-width: 38ch;
     margin-top: var(--spacing-12);
-    color: var(--text-dark-secondary);
+    color: var(--text-secondary);
     font-size: var(--font-size-sm);
     line-height: var(--line-height-relaxed);
 }
@@ -59,7 +59,7 @@
 }
 
 .footer-link {
-    color: var(--text-dark-secondary);
+    color: var(--text-secondary);
     font-size: var(--font-size-sm);
 }
 
@@ -70,7 +70,7 @@
 .footer-divider {
     height: 1px;
     margin: var(--spacing-48) 0 var(--spacing-20);
-    background: var(--card-border-dark);
+    background: var(--card-border);
     transform-origin: left;
 }
 
@@ -83,7 +83,7 @@
 
 .footer-copyright,
 .footer-credit {
-    color: var(--text-dark-muted);
+    color: var(--text-muted);
     font-size: var(--font-size-xs);
 }
 

@@ -69,12 +69,13 @@ export const useMobileMenu = () => {
 export const useTheme = () => {
     const [theme, setTheme] = useState(() => {
         const saved = localStorage.getItem("theme");
-        return saved || "light";
+        return saved === "light" || saved === "dark" ? saved : "dark";
     });
 
     useEffect(() => {
         localStorage.setItem("theme", theme);
         document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.colorScheme = theme;
     }, [theme]);
 
     const toggleTheme = () => {

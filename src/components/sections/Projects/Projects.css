@@ -45,7 +45,7 @@
     position: relative;
     align-self: start;
     overflow: hidden;
-    background: var(--bg-dark);
+    background: var(--card-bg);
     border: 1px solid var(--card-border);
     border-radius: var(--border-radius-xl);
     box-shadow: var(--shadow-card);

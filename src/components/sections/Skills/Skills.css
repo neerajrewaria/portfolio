@@ -4,16 +4,16 @@
    modify variables.css). Values per design brief.
    ========================================================== */
 .skills-section {
-    --skills-navy: #0f172a;
-    --skills-surface: #172a42;
+    --skills-navy: var(--bg-primary);
+    --skills-surface: var(--card-bg);
     --skills-teal: #0f766e;
     --skills-teal-hover: #0d9488;
     --skills-cyan: #22d3ee;
     --skills-amber: #f59e0b;
-    --skills-text: #f8fafc;
-    --skills-text-secondary: #cbd5e1;
-    --skills-text-muted: #94a3b8;
-    --skills-border: rgba(148, 163, 184, 0.22);
+    --skills-text: var(--text-primary);
+    --skills-text-secondary: var(--text-secondary);
+    --skills-text-muted: var(--text-muted);
+    --skills-border: var(--card-border);
 
     background-color: var(--skills-navy);
     max-width: 100%;

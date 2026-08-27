@@ -43,41 +43,41 @@
     --color-neutral-900: #111827;
 
     /* Background Colors */
-    --bg-primary: #ffffff;
-    --bg-secondary: #f9fafb;
-    --bg-tertiary: #f3f4f6;
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-tertiary: #334155;
     --bg-dark: #0f172a;
     --bg-dark-secondary: #1e293b;
     --bg-dark-tertiary: #334155;
 
     /* Surface Colors */
-    --surface: #ffffff;
-    --surface-hover: #f9fafb;
-    --surface-active: #f3f4f6;
+    --surface: #1e293b;
+    --surface-hover: #334155;
+    --surface-active: #475569;
     --surface-dark: #1e293b;
     --surface-dark-hover: #334155;
     --surface-dark-active: #475569;
 
     /* Card Colors */
-    --card-bg: #ffffff;
-    --card-bg-hover: #f9fafb;
-    --card-border: #e5e7eb;
+    --card-bg: #1e293b;
+    --card-bg-hover: #334155;
+    --card-border: #475569;
     --card-bg-dark: #1e293b;
     --card-bg-hover-dark: #334155;
     --card-border-dark: #475569;
 
     /* Text Colors */
-    --text-primary: #111827;
-    --text-secondary: #4b5563;
-    --text-muted: #9ca3af;
-    --text-disabled: #d1d5db;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --text-disabled: #64748b;
     --text-dark: #f1f5f9;
     --text-dark-secondary: #cbd5e1;
     --text-dark-muted: #94a3b8;
 
     /* Glass Morphism */
-    --glass-bg: rgba(255, 255, 255, 0.7);
-    --glass-border: rgba(255, 255, 255, 0.3);
+    --glass-bg: rgba(30, 41, 59, 0.7);
+    --glass-border: rgba(148, 163, 184, 0.1);
     --glass-bg-dark: rgba(30, 41, 59, 0.7);
     --glass-border-dark: rgba(148, 163, 184, 0.1);
 
@@ -208,8 +208,8 @@
     --shadow-button-hover: 0 8px 20px rgba(15, 118, 110, 0.4);
 
     /* Card Shadows */
-    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.08);
-    --shadow-card-hover: 0 12px 24px rgba(0, 0, 0, 0.12);
+    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --shadow-card-hover: 0 12px 24px rgba(0, 0, 0, 0.4);
 
     /* Hover Shadows */
     --shadow-hover: 0 12px 24px rgba(0, 0, 0, 0.15);
@@ -274,56 +274,23 @@
     --color-amber-hover: #d97706;
 }
 
-/* Dark Mode Overrides */
-@media (prefers-color-scheme: dark) {
-    :root {
-        --bg-primary: #0f172a;
-        --bg-secondary: #1e293b;
-        --bg-tertiary: #334155;
-
-        --surface: #1e293b;
-        --surface-hover: #334155;
-        --surface-active: #475569;
-
-        --card-bg: #1e293b;
-        --card-bg-hover: #334155;
-        --card-border: #475569;
-
-        --text-primary: #f1f5f9;
-        --text-secondary: #cbd5e1;
-        --text-muted: #94a3b8;
-        --text-disabled: #64748b;
-
-        --glass-bg: var(--glass-bg-dark);
-        --glass-border: var(--glass-border-dark);
-
-        --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.3);
-        --shadow-card-hover: 0 12px 24px rgba(0, 0, 0, 0.4);
-    }
-}
-
-/* System Dark Mode Attribute */
-body[data-theme="dark"] {
-    --bg-primary: #0f172a;
-    --bg-secondary: #1e293b;
-    --bg-tertiary: #334155;
-
-    --surface: #1e293b;
-    --surface-hover: #334155;
-    --surface-active: #475569;
-
-    --card-bg: #1e293b;
-    --card-bg-hover: #334155;
-    --card-border: #475569;
-
-    --text-primary: #f1f5f9;
-    --text-secondary: #cbd5e1;
-    --text-muted: #94a3b8;
-    --text-disabled: #64748b;
-
-    --glass-bg: var(--glass-bg-dark);
-    --glass-border: var(--glass-border-dark);
-
-    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.3);
-    --shadow-card-hover: 0 12px 24px rgba(0, 0, 0, 0.4);
+/* The navbar toggle sets this attribute on <html>. */
+:root[data-theme="light"] {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f9fafb;
+    --bg-tertiary: #f3f4f6;
+    --surface: #ffffff;
+    --surface-hover: #f9fafb;
+    --surface-active: #f3f4f6;
+    --card-bg: #ffffff;
+    --card-bg-hover: #f9fafb;
+    --card-border: #e5e7eb;
+    --text-primary: #111827;
+    --text-secondary: #4b5563;
+    --text-muted: #6b7280;
+    --text-disabled: #d1d5db;
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.3);
+    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-card-hover: 0 12px 24px rgba(0, 0, 0, 0.12);
 }
